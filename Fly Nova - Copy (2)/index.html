@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fly Nova — Home</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="logo">FLY<span>NOVA</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="search.html">Flights</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-right" id="navRight">
+    <a href="auth.html" class="nav-cta">Login / Signup</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="slide active"></div>
+  <div class="slide"></div>
+  <div class="slide"></div>
+  <div class="slide"></div>
+  <div class="slide"></div>
+  <div class="slide"></div>
+  <div class="slide"></div>
+  <div class="slide-progress" id="progress"></div>
+  <button class="slide-nav prev" onclick="goTo(window.current-1)">&#8592;</button>
+  <button class="slide-nav next" onclick="goTo(window.current+1)">&#8594;</button>
+  <div class="hero-content">
+    <div class="hero-tag">✦ Airline Ticket Reservation System</div>
+    <h1>Elevate Your Journey<br>with <em>Fly Nova</em></h1>
+    <p>Experience world-class air travel booking with unparalleled luxury, precision, and care. Your extraordinary journey begins here.</p>
+    <div class="hero-btns">
+      <a href="search.html" class="btn-gold">Explore Flights</a>
+      <a href="auth.html" class="btn-outline">Get Started</a>
+    </div>
+  </div>
+  <div class="slide-dots" id="dots"></div>
+  <div class="slide-counter"><span id="counterCurrent">01</span> / <span id="counterTotal">07</span></div>
+</section>
+
+<div class="stats-bar">
+  <div><div class="stat-num">500+</div><div class="stat-label">Destinations</div></div>
+  <div><div class="stat-num">50+</div><div class="stat-label">Airlines</div></div>
+  <div><div class="stat-num">1M+</div><div class="stat-label">Travelers</div></div>
+  <div><div class="stat-num">24/7</div><div class="stat-label">Support</div></div>
+</div>
+
+<div style="padding:0 2rem">
+  <div class="search-panel">
+    <h2>Find Your Perfect Flight</h2>
+    <div class="form-grid">
+      <div class="form-group"><label>From</label>
+        <select><option value="">Select City</option><option>Karachi</option><option>Lahore</option><option>Islamabad</option></select></div>
+      <div class="form-group"><label>To</label>
+        <select><option value="">Select City</option><option>Dubai</option><option>London</option><option>Islamabad</option></select></div>
+      <div class="form-group"><label>Date</label><input type="date"></div>
+      <div class="form-group"><label>Passengers</label>
+        <select><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+      <a href="search.html" class="search-go">Search</a>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-label">✦ Our Services</div>
+  <h2 class="sec-title">Why Choose Fly Nova?</h2>
+  <p class="sec-sub">Unmatched quality, reliability, and elegance in every journey</p>
+  <div class="feat-grid">
+    <div class="feat-card"><div class="feat-icon">✈</div><h3>Premium Routes</h3><p>Direct and connecting flights to 500+ destinations worldwide including all major Pakistani cities.</p></div>
+    <div class="feat-card"><div class="feat-icon">💺</div><h3>Luxury Seating</h3><p>Economy, Business, and First Class. Every seat crafted for maximum comfort and elegance.</p></div>
+    <div class="feat-card"><div class="feat-icon">🔒</div><h3>Secure Booking</h3><p>Enterprise-grade encryption protects your personal and payment data at every step.</p></div>
+    <div class="feat-card"><div class="feat-icon">💳</div><h3>Flexible Payment</h3><p>Pay via Cash, Card, or Online banking. Instant e-ticket delivery upon confirmation.</p></div>
+    <div class="feat-card"><div class="feat-icon">📋</div><h3>Manage Bookings</h3><p>View, modify, or cancel bookings anytime. Full control at your fingertips.</p></div>
+    <div class="feat-card"><div class="feat-icon">🌟</div><h3>Elite Service</h3><p>Dedicated 24/7 support. Our team ensures your travel experience is flawless.</p></div>
+  </div>
+</div>
+
+<footer>
+  <span class="footer-logo">FLY<span>NOVA</span></span>
+  <p>© 2026 Fly Nova — Airline Ticket Reservation System. All rights reserved.</p>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

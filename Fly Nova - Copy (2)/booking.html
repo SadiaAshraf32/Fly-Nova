@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Seat — Fly Nova</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="logo">FLY<span>NOVA</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="search.html">Flights</a></li>
+  </ul>
+  <div class="nav-right" id="navRight"></div>
+</nav>
+
+<div class="page-wrapper" style="padding:2rem">
+  <div class="sec-label" style="margin-bottom:0.5rem">✦ Step 2 of 3</div>
+  <h2 class="sec-title">Select Your Seat</h2>
+
+  <div id="flightInfo" style="max-width:900px;margin:1.5rem auto"></div>
+
+  <div class="seat-map-wrapper">
+    <!-- Legend -->
+    <div class="seat-legend">
+      <div class="legend-item"><div class="legend-box lb-available"></div> Available</div>
+      <div class="legend-item"><div class="legend-box lb-booked"></div> Booked</div>
+      <div class="legend-item"><div class="legend-box lb-selected"></div> Selected</div>
+    </div>
+
+    <!-- Seat Map -->
+    <div id="seatMap"></div>
+
+    <!-- Summary -->
+    <div class="booking-summary">
+      <h3>Booking Summary</h3>
+      <div class="summary-row"><span>Flight</span><span id="summaryFlight">—</span></div>
+      <div class="summary-row"><span>Seat</span><span id="summarySeat">—</span></div>
+      <div class="summary-row"><span>Total</span><span id="summaryPrice">—</span></div>
+      <br>
+      <button id="confirmBtn" class="btn-navy" onclick="confirmBooking()" disabled>
+        Confirm &amp; Proceed to Payment
+      </button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="footer-logo">FLY<span>NOVA</span></span>
+  <p>© 2026 Fly Nova. All rights reserved.</p>
+</footer>
+<script src="js/main.js"></script>
+<script>window.addEventListener('load', initBookingPage);</script>
+</body>
+</html>

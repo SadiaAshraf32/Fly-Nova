@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment — Fly Nova</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="logo">FLY<span>NOVA</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="search.html">Flights</a></li>
+  </ul>
+  <div class="nav-right" id="navRight"></div>
+</nav>
+
+<div class="page-wrapper" style="padding:2rem">
+  <div class="sec-label" style="margin-bottom:0.5rem">✦ Step 3 of 3</div>
+  <h2 class="sec-title">Complete Payment</h2>
+
+  <div class="payment-wrapper">
+    <div class="payment-box">
+      <h2>Payment Details</h2>
+
+      <!-- Booking Summary -->
+      <div class="booking-summary" style="margin-bottom:2rem">
+        <h3>Order Summary</h3>
+        <div id="paySummary"></div>
+      </div>
+
+      <!-- Payment Methods -->
+      <p style="font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:1rem">Select Payment Method</p>
+      <div class="payment-methods">
+        <button class="method-btn active" data-method="cash" onclick="selectMethod('cash')">💵 Cash</button>
+        <button class="method-btn" data-method="card" onclick="selectMethod('card')">💳 Card</button>
+        <button class="method-btn" data-method="online" onclick="selectMethod('online')">📱 Online</button>
+      </div>
+
+      <!-- Card Fields -->
+      <form id="cardFields" class="card-fields" style="display:none" onsubmit="processPayment(event)">
+        <div class="form-group"><label>Card Number</label><input type="text" placeholder="1234 5678 9012 3456" maxlength="19"></div>
+        <div class="card-row">
+          <div class="form-group"><label>Expiry</label><input type="text" placeholder="MM/YY" maxlength="5"></div>
+          <div class="form-group"><label>CVV</label><input type="text" placeholder="123" maxlength="3"></div>
+        </div>
+        <div class="form-group"><label>Cardholder Name</label><input type="text" placeholder="Your Name"></div>
+      </form>
+
+      <br>
+      <button class="btn-navy" onclick="processPayment(event)">
+        Confirm Payment &amp; Get Ticket
+      </button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="footer-logo">FLY<span>NOVA</span></span>
+  <p>© 2026 Fly Nova. All rights reserved.</p>
+</footer>
+<script src="js/main.js"></script>
+<script>window.addEventListener('load', initPaymentPage);</script>
+</body>
+</html>

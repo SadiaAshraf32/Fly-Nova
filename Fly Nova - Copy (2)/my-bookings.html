@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings — Fly Nova</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .download-btn {
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      padding: 0.45rem 1.2rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 0.4rem;
+    }
+    .download-btn:hover { background: var(--gold2); }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="logo">FLY<span>NOVA</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="search.html">Flights</a></li>
+    <li><a href="my-bookings.html">My Bookings</a></li>
+  </ul>
+  <div class="nav-right" id="navRight"></div>
+</nav>
+
+<div class="page-wrapper" style="padding:2rem">
+  <div class="sec-label" style="margin-bottom:0.5rem">✦ My Account</div>
+  <h2 class="sec-title">My Bookings</h2>
+  <p class="sec-sub">View your bookings and download tickets</p>
+  <div class="bookings-wrapper">
+    <div id="bookingAlert" class="alert" style="display:none"></div>
+    <div id="bookingsList"></div>
+  </div>
+</div>
+
+<footer>
+  <span class="footer-logo">FLY<span>NOVA</span></span>
+  <p>© 2026 Fly Nova. All rights reserved.</p>
+</footer>
+<script src="js/main.js"></script>
+<script>window.addEventListener('load', initMyBookings);</script>
+</body>
+</html>

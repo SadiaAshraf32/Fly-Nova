@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Fly Nova</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:2000; align-items:center; justify-content:center; }
+    .modal-overlay.open { display:flex; }
+    .modal { background:var(--white); border:1px solid var(--border); border-top:3px solid var(--gold); padding:2.5rem; width:100%; max-width:560px; max-height:90vh; overflow-y:auto; }
+    .modal h3 { font-family:'Playfair Display',serif; color:var(--navy); margin-bottom:1.5rem; font-size:1.3rem; }
+    .modal-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .modal-footer { display:flex; gap:1rem; margin-top:1.5rem; }
+    .modal-footer button { flex:1; }
+    .btn-cancel { background:var(--light); color:var(--muted); border:1px solid var(--border); padding:0.9rem; font-family:'Inter',sans-serif; font-size:0.8rem; letter-spacing:1px; text-transform:uppercase; cursor:pointer; }
+    .btn-cancel:hover { border-color:var(--red); color:var(--red); }
+    .action-btn { background:transparent; border:1px solid; padding:0.3rem 0.8rem; font-size:0.7rem; cursor:pointer; font-family:'Inter',sans-serif; letter-spacing:1px; text-transform:uppercase; transition:all 0.2s; margin-left:0.3rem; }
+    .action-btn.edit { color:var(--gold); border-color:var(--gold); }
+    .action-btn.edit:hover { background:rgba(201,168,76,0.1); }
+    .action-btn.delete { color:var(--red); border-color:var(--red); }
+    .action-btn.delete:hover { background:rgba(192,57,43,0.1); }
+    .top-bar { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem; }
+    .top-bar h3 { font-family:'Playfair Display',serif; color:var(--navy); font-size:1.1rem; }
+    .add-btn { background:var(--gold); color:var(--navy); border:none; padding:0.6rem 1.5rem; font-family:'Inter',sans-serif; font-size:0.78rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; cursor:pointer; transition:background 0.2s; }
+    .add-btn:hover { background:var(--gold2); }
+    .data-table select { background:var(--light); border:1px solid var(--border); padding:0.3rem 0.5rem; font-size:0.78rem; outline:none; cursor:pointer; }
+  </style>
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="logo">FLY<span>NOVA</span></a>
+  <ul class="nav-links">
+    <li><a href="admin.html">Dashboard</a></li>
+    <li><a href="search.html">Flights</a></li>
+  </ul>
+  <div class="nav-right" id="navRight"></div>
+</nav>
+
+<div class="page-wrapper">
+  <div class="admin-wrapper">
+    <div class="sec-label" style="text-align:left;margin-bottom:0.5rem">✦ Admin Panel</div>
+    <h2 class="sec-title" style="text-align:left;margin-bottom:2rem">Dashboard</h2>
+
+    <div class="stats-cards">
+      <div class="stat-card"><h4>Total Users</h4><div class="big-num" id="totalUsers">0</div><div class="trend">✦ Registered</div></div>
+      <div class="stat-card"><h4>Total Bookings</h4><div class="big-num" id="totalBookings">0</div><div class="trend">✦ All time</div></div>
+      <div class="stat-card"><h4>Total Revenue</h4><div class="big-num" id="totalRevenue">Rs.0</div><div class="trend">✦ Payments</div></div>
+      <div class="stat-card"><h4>Confirmed</h4><div class="big-num" id="confirmed">0</div><div class="trend">✦ Active</div></div>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="flightsPanel" onclick="switchAdminTab('flightsPanel')">✈ Flights</button>
+      <button class="admin-tab" data-tab="usersPanel" onclick="switchAdminTab('usersPanel')">👤 Users</button>
+      <button class="admin-tab" data-tab="bookingsPanel" onclick="switchAdminTab('bookingsPanel')">📋 Bookings</button>
+    </div>
+
+    <!-- FLIGHTS -->
+    <div id="flightsPanel" class="admin-panel active">
+      <div class="top-bar">
+        <h3>All Flights</h3>
+        <button class="add-btn" onclick="openAddFlight()">+ Add New Flight</button>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>ID</th><th>Flight No</th><th>Airline</th><th>From</th><th>To</th><th>Date</th><th>Price</th><th>Seats</th><th>Class</th><th>Actions</th></tr></thead>
+        <tbody id="flightsTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- USERS -->
+    <div id="usersPanel" class="admin-panel">
+      <div class="top-bar"><h3>All Users</h3></div>
+      <table class="data-table">
+        <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="usersTable"></tbody>
+      </table>
+    </div>
+
+    <!-- BOOKINGS -->
+    <div id="bookingsPanel" class="admin-panel">
+      <div class="top-bar"><h3>All Bookings</h3></div>
+      <table class="data-table">
+        <thead><tr><th>Ticket</th><th>User</th><th>Flight</th><th>Route</th><th>Seat</th><th>Status</th><th>Amount</th></tr></thead>
+        <tbody id="bookingsTable"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- FLIGHT MODAL -->
+<div class="modal-overlay" id="flightModal">
+  <div class="modal">
+    <h3 id="flightModalTitle">Add New Flight</h3>
+    <input type="hidden" id="editFlightId">
+    <form onsubmit="saveFlightModal(event)">
+      <div class="modal-grid">
+        <div class="form-group"><label>Flight Number</label><input type="text" id="fFlightNum" placeholder="e.g. PIA-200" required></div>
+        <div class="form-group"><label>Airline</label><input type="text" id="fAirline" placeholder="Airline Name" required></div>
+        <div class="form-group"><label>From City</label><input type="text" id="fFrom" placeholder="e.g. Karachi" required></div>
+        <div class="form-group"><label>To City</label><input type="text" id="fTo" placeholder="e.g. Dubai" required></div>
+        <div class="form-group"><label>Departure</label><input type="text" id="fDep" placeholder="e.g. 08:00" required></div>
+        <div class="form-group"><label>Arrival</label><input type="text" id="fArr" placeholder="e.g. 10:00" required></div>
+        <div class="form-group"><label>Duration</label><input type="text" id="fDur" placeholder="e.g. 2h" required></div>
+        <div class="form-group"><label>Price (Rs.)</label><input type="number" id="fPrice" placeholder="50000" required></div>
+        <div class="form-group"><label>Total Seats</label><input type="number" id="fSeats" placeholder="100" required></div>
+        <div class="form-group"><label>Class</label>
+          <select id="fClass"><option>Economy</option><option>Business</option><option>First Class</option></select>
+        </div>
+        <div class="form-group" style="grid-column:1/-1"><label>Flight Date</label><input type="date" id="fDate" required></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" onclick="closeFlightModal()">Cancel</button>
+        <button type="submit" class="btn-navy">Save Flight</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <span class="footer-logo">FLY<span>NOVA</span></span>
+  <p>© 2026 Fly Nova. All rights reserved.</p>
+</footer>
+<script src="js/main.js"></script>
+<script>window.addEventListener('load', initAdminDashboard);</script>
+</body>
+</html>

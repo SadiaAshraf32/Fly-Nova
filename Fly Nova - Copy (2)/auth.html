@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Signup — Fly Nova</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="logo">FLY<span>NOVA</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="search.html">Flights</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-right" id="navRight"></div>
+</nav>
+
+<div class="auth-wrapper">
+  <div class="auth-box">
+    <div class="auth-logo">FLY<span>NOVA</span></div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchTab('login')">Login</button>
+      <button class="auth-tab" onclick="switchTab('signup')">Sign Up</button>
+    </div>
+    <div id="authAlert" class="auth-alert"></div>
+
+    <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
+      <input type="email" id="loginEmail" placeholder="Email Address" required>
+      <input type="password" id="loginPass" placeholder="Password" required>
+      <button type="submit" class="btn-navy">Login to Fly Nova</button>
+      <div class="auth-divider">or</div>
+      <p class="auth-alt">No account? <a onclick="switchTab('signup')">Sign Up</a></p>
+      <p class="auth-alt" style="margin-top:0.5rem;font-size:0.78rem">
+        
+      </p>
+    </form>
+
+    <form id="signupForm" class="auth-form" style="display:none" onsubmit="handleSignup(event)">
+      <input type="text" id="signupName" placeholder="Full Name" required>
+      <input type="email" id="signupEmail" placeholder="Email Address" required>
+      <input type="password" id="signupPass" placeholder="Password (min 6 chars)" required>
+      <input type="tel" id="signupPhone" placeholder="Phone Number (11 digits)" required>
+      <button type="submit" class="btn-navy">Create Account</button>
+      <div class="auth-divider">or</div>
+      <p class="auth-alt">Have account? <a onclick="switchTab('login')">Login</a></p>
+    </form>
+  </div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

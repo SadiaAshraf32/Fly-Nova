@@ -1,0 +1,8 @@
+[
+  { "id": 1, "flightNumber": "PIA-199", "airline": "Pakistan International Airline", "from": "Karachi",   "to": "Islamabad", "departure": "08:00", "arrival": "10:00", "duration": "2h",     "price": 50000,  "seats": 100, "class": "Economy",     "date": "2026-04-01" },
+  { "id": 2, "flightNumber": "EK-234",  "airline": "Emirates",                       "from": "Lahore",    "to": "Dubai",     "departure": "10:00", "arrival": "13:30", "duration": "3h 30m", "price": 45000,  "seats": 80,  "class": "Business",    "date": "2026-04-01" },
+  { "id": 3, "flightNumber": "QA-101",  "airline": "Qatar Airways",                  "from": "Islamabad", "to": "London",    "departure": "06:00", "arrival": "14:00", "duration": "8h",     "price": 120000, "seats": 60,  "class": "First Class", "date": "2026-04-02" },
+  { "id": 4, "flightNumber": "PIA-305", "airline": "Pakistan International Airline", "from": "Karachi",   "to": "Lahore",    "departure": "14:00", "arrival": "16:00", "duration": "2h",     "price": 25000,  "seats": 120, "class": "Economy",     "date": "2026-04-01" },
+  { "id": 5, "flightNumber": "FN-777",  "airline": "Fly Nova Air",                   "from": "Islamabad", "to": "Dubai",     "departure": "22:00", "arrival": "01:30", "duration": "3h 30m", "price": 55000,  "seats": 90,  "class": "Business",    "date": "2026-04-03" },
+  { "id": 6, "flightNumber": "FN-888",  "airline": "Fly Nova Air",                   "from": "Karachi",   "to": "Dubai",     "departure": "16:00", "arrival": "19:30", "duration": "3h 30m", "price": 48000,  "seats": 75,  "class": "Economy",     "date": "2026-04-02" }
+]

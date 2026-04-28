@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Flights — Fly Nova</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="logo">FLY<span>NOVA</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="search.html">Flights</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-right" id="navRight"></div>
+</nav>
+
+<div class="page-wrapper" style="padding:2rem">
+  <div class="search-panel">
+    <h2>Search Available Flights</h2>
+    <div class="form-grid">
+      <div class="form-group"><label>From</label>
+        <select id="fromCity">
+          <option value="">All Cities</option>
+          <option>Karachi</option><option>Lahore</option><option>Islamabad</option>
+        </select>
+      </div>
+      <div class="form-group"><label>To</label>
+        <select id="toCity">
+          <option value="">All Cities</option>
+          <option>Karachi</option><option>Lahore</option>
+          <option>Islamabad</option><option>Dubai</option><option>London</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Date</label><input type="date" id="depDate"></div>
+      <div class="form-group"><label>Passengers</label>
+        <select><option>1</option><option>2</option><option>3</option><option>4</option></select>
+      </div>
+      <button class="search-go" onclick="searchFlights()">Search</button>
+    </div>
+  </div>
+  <div class="results-wrapper"><div id="results"></div></div>
+</div>
+
+<footer>
+  <span class="footer-logo">FLY<span>NOVA</span></span>
+  <p>© 2026 Fly Nova. All rights reserved.</p>
+</footer>
+<script src="js/main.js"></script>
+<script>window.addEventListener('load', searchFlights);</script>
+</body>
+</html>

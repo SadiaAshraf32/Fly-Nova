@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Fly Nova</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <a href="index.html" class="logo">FLY<span>NOVA</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="search.html">Flights</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-right" id="navRight"></div>
+</nav>
+
+<div class="section">
+  <div class="sec-label">✦ Get In Touch</div>
+  <h2 class="sec-title">Contact Us</h2>
+  <p class="sec-sub">Our team is available 24/7</p>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item"><h4>📍 Office</h4><p>Fly Nova HQ, Blue Area<br>Islamabad, Pakistan</p></div>
+      <div class="contact-item"><h4>📞 Phone</h4><p>+92 300 1234567<br>+92 321 7654321</p></div>
+      <div class="contact-item"><h4>✉️ Email</h4><p>support@flynova.com<br>booking@flynova.com</p></div>
+      <div class="contact-item"><h4>🕐 Hours</h4><p>Mon–Fri: 9am – 6pm<br>Weekend: 10am – 4pm</p></div>
+    </div>
+    <div class="contact-form">
+      <h3>Send a Message</h3>
+      <form onsubmit="sendMessage(event)">
+        <div class="form-group" style="margin-bottom:1rem"><input type="text" placeholder="Your Name" required></div>
+        <div class="form-group" style="margin-bottom:1rem"><input type="email" placeholder="Your Email" required></div>
+        <div class="form-group" style="margin-bottom:1rem"><input type="text" placeholder="Subject" required></div>
+        <div class="form-group" style="margin-bottom:1rem"><textarea placeholder="Your message..." required></textarea></div>
+        <button type="submit" class="btn-navy" style="letter-spacing:2px">Send Message</button>
+      </form>
+      <div id="successMsg" class="success-msg">✔ Message sent! We will contact you within 24 hours.</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="footer-logo">FLY<span>NOVA</span></span>
+  <p>© 2026 Fly Nova. All rights reserved.</p>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
